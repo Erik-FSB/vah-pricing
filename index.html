@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View at Home — Pricing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: 'DM Sans', sans-serif; color: #1a1a1a; -webkit-font-smoothing: antialiased; }
+
+  .pricing-wrap { padding: 2.5rem 1.25rem 2.5rem; }
+
+  .pricing-header { text-align: center; margin-bottom: 2.5rem; }
+  .pricing-header h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 34px; color: #1a1a1a; letter-spacing: 0.04em; margin-bottom: 0.5rem; }
+  .pricing-header p { font-size: 14px; color: #666; font-weight: 300; max-width: 420px; margin: 0 auto 1.5rem; line-height: 1.6; }
+
+  .currency-toggle { display: inline-flex; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; }
+  .currency-toggle button { background: none; border: none; padding: 6px 18px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; color: #888; cursor: pointer; transition: background 0.15s, color 0.15s; }
+  .currency-toggle button.active { background: #1a1a1a; color: #fff; }
+
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 860px; margin: 0 auto; }
+
+  @media (max-width: 680px) {
+    .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
+    .pricing-header h1 { font-size: 28px; }
+  }
+  @media (min-width: 681px) and (max-width: 860px) {
+    .pricing-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  }
+
+  .tier-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; padding: 1.75rem 1.5rem; display: flex; flex-direction: column; }
+  .tier-card.featured { border: 2px solid #3b82f6; }
+
+  .badge { display: inline-block; background: #eff6ff; color: #2563eb; font-size: 11px; padding: 3px 10px; border-radius: 6px; margin-bottom: 1rem; font-weight: 500; }
+
+  .tier-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: #1a1a1a; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.25rem; }
+  .tier-price { font-size: 26px; font-weight: 500; color: #1a1a1a; margin: 0.75rem 0 0.25rem; }
+  .tier-price span { font-size: 13px; font-weight: 400; color: #888; }
+  .tier-price .from { font-size: 13px; font-weight: 400; color: #888; }
+  .tier-desc { font-size: 12px; color: #888; margin-bottom: 1.25rem; line-height: 1.5; }
+
+  .divider { border: none; border-top: 1px solid #f0f0f0; margin-bottom: 1.25rem; }
+
+  .feature-list { list-style: none; flex: 1; }
+  .feature-list li { font-size: 13px; color: #555; padding: 5px 0; display: flex; gap: 8px; align-items: flex-start; line-height: 1.5; }
+  .feature-list li::before { content: ''; display: block; width: 5px; height: 5px; border-radius: 50%; background: #bbb; margin-top: 6px; flex-shrink: 0; }
+  .tier-card.featured .feature-list li::before { background: #3b82f6; }
+
+
+
+
+
+
+  .tier-cta { margin-top: 1.5rem; display: block; text-align: center; font-size: 12px; color: #bbb; font-style: italic; }
+  .note { text-align: center; font-size: 12px; color: #aaa; margin-top: 1.75rem; max-width: 520px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="pricing-wrap" id="pricing-wrap">
+  <div class="pricing-header">
+    <h1>View at Home</h1>
+    <p>Artwork visualisation for galleries and artists. Website integration included at no additional cost with all plans.</p>
+    <div class="currency-toggle">
+      <button class="active" id="btn-usd" onclick="setCurrency('USD')">USD</button>
+      <button id="btn-eur" onclick="setCurrency('EUR')">EUR</button>
+    </div>
+  </div>
+
+  <div class="pricing-grid">
+    <div class="tier-card">
+      <div class="tier-name">Basic</div>
+      <div class="tier-price"><span class="from">From</span> <span class="sym">$</span><span class="amount" data-usd="99" data-eur="99">99</span> <span>/ month</span></div>
+      <div class="tier-desc">For independent artists and small studios.</div>
+      <hr class="divider">
+      <ul class="feature-list">
+        <li>Up to 50 artworks</li>
+        <li>Shareable visualisation links</li>
+        <li>iPhone, Android &amp; Web support</li>
+        <li>Hosted artwork viewer</li>
+        <li>Integration to your website included</li>
+      </ul>
+      <p class="tier-cta">See below to get started</p>
+    </div>
+
+    <div class="tier-card featured">
+      <div class="badge">Most popular</div>
+      <div class="tier-name">Standard</div>
+      <div class="tier-price"><span class="from">From</span> <span class="sym">$</span><span class="amount" data-usd="299" data-eur="299">299</span> <span>/ month</span></div>
+      <div class="tier-desc">For galleries and active sellers with a growing collection.</div>
+      <hr class="divider">
+      <ul class="feature-list">
+        <li>Up to 500 artworks</li>
+        <li>Collection &amp; series organisation</li>
+        <li>iPhone, Android &amp; Web support</li>
+        <li>Shareable visualisation links</li>
+        <li>Art fair &amp; catalogue materials</li>
+        <li>Integration to your website included</li>
+      </ul>
+      <p class="tier-cta">See below to get started</p>
+    </div>
+
+    <div class="tier-card">
+      <div class="tier-name">Premium</div>
+      <div class="tier-price"><span class="from">From</span> <span class="sym">$</span><span class="amount" data-usd="699" data-eur="699">699</span> <span>/ month</span></div>
+      <div class="tier-desc">For platforms and galleries requiring full-service deployment.</div>
+      <hr class="divider">
+      <ul class="feature-list">
+        <li>Unlimited artworks</li>
+        <li>All Standard features</li>
+        <li>Custom implementation</li>
+        <li>Marketing integration</li>
+        <li>Analytics &amp; reporting</li>
+        <li>Dedicated account support</li>
+        <li>Integration to your website included</li>
+      </ul>
+      <p class="tier-cta">See below to get started</p>
+    </div>
+  </div>
+
+  <p class="note" id="note-text">All plans include integration to your website at no additional charge. Pricing shown in USD. Billed annually or monthly. Contact us for custom enterprise arrangements.</p>
+</div>
+
+<script>
+  var currentCurrency = 'USD';
+
+  function setCurrency(c) {
+    currentCurrency = c;
+    var isEur = c === 'EUR';
+    document.getElementById('btn-usd').className = isEur ? '' : 'active';
+    document.getElementById('btn-eur').className = isEur ? 'active' : '';
+    document.querySelectorAll('.sym').forEach(function(el) { el.textContent = isEur ? '€' : '$'; });
+    document.querySelectorAll('.amount').forEach(function(el) {
+      el.textContent = isEur ? el.getAttribute('data-eur') : el.getAttribute('data-usd');
+    });
+    document.getElementById('note-text').textContent = 'All plans include integration to your website at no additional charge. Pricing shown in ' + c + '. Billed annually or monthly. Contact us for custom enterprise arrangements.';
+    sendHeight();
+  }
+
+  function sendHeight() {
+    var h = document.getElementById('pricing-wrap').scrollHeight;
+    window.parent.postMessage({ type: 'wix-height', height: h + 40 }, '*');
+    try { window.parent.postMessage(JSON.stringify({ type: 'wix-height', height: h + 40 }), '*'); } catch(e) {}
+  }
+
+
+  window.addEventListener('load', function() { setTimeout(sendHeight, 200); });
+  window.addEventListener('resize', sendHeight);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(sendHeight); }
+</script>
+</body>
+</html>
